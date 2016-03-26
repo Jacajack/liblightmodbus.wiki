@@ -1,3 +1,5 @@
+*This wiki is under heavy development, same as library, so information is incomplete :cry:*
+
 # MODLIB
 Modlib is very simple and lightweight C library for MODBUS protocol communication.
 It is ought to run on AVR mcus, as well as on PCs.
@@ -14,3 +16,10 @@ It depends on what you want your device to be...
 [Here](Master-device-setup-guide) is guide for master devices, and [there](Slave-device-setup-guide) is for slave devices.
 You can implement both, that's easy, just read through both guides carefully.
 
+# Data structures documentation
+Check it out [here](Data-structures)!
+
+<hr>
+
+Current version: [![The MIT License](https://img.shields.io/badge/license-MIT-orange.svg?style=flat-square)](http://opensource.org/licenses/MIT)[![Travis CI](https://img.shields.io/travis/Jacajack/modlib.svg?style=flat-square)](https://travis-ci.org/Jacajack/modlib)[![Coveralls](https://img.shields.io/coveralls/Jacajack/modlib.svg?style=flat-square)]()
+Latest release: [![The MIT License](https://img.shields.io/badge/license-MIT-orange.svg?style=flat-square)](http://opensource.org/licenses/MIT)[![Travis CI](https://img.shields.io/travis/Jacajack/modlib/v0.5-beta.svg?style=flat-square)](https://travis-ci.org/Jacajack/modlib)[![Coveralls](https://img.shields.io/coveralls/Jacajack/modlib/v0.5-beta.svg?style=flat-square)]()
