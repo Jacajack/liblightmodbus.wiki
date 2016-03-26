@@ -11,6 +11,6 @@ Code uses dynamic memory alocation and Modbus frames parsing using unions, for m
 
 # How to use it?
 It depends on what you want your device to be...
-[Here](Master-device-setup-guide) is guide for master devices, and [there]() is for slave devices.
+[Here](Master-device-setup-guide) is guide for master devices, and [there](Slave-device-setup-guide) is for slave devices.
 You can implement both, that's easy, just read through both guides carefully.
 
