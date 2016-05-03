@@ -1,28 +1,37 @@
 # Slave device setup guide
 
 ## Adding to project
-First of all, include `modlib.o` and `slave.o` in your project.
+Easiest way of doing so is to [compile Modlib](Compiling-Modlib).
 
-Later, include `modlib/modlib.h` and `modlib/slave.h` header files in your code, like this:
+Later add following to your header file:
 ```c
-#include "modlib/modlib.h"
-#include "modlib/slave.h"
+#include <modlib/modlib.h>
+#include <modlib/slave.h>
 ```
+
+And this flag `-lmodlib` to your compiler call.
+
 
 ## Using basic master functions
 
-To initialize library use this in your init funciton:
+To initialize library call this function in your init funciton:
 ```c
-void MODBUSSlaveInit( uint8_t Address, uint16_t *Registers, uint16_t RegisterCount )
+uint8_t MODBUSSlaveInit( uint8_t Address )
 ```
+
+This funciton sets up all slave device structures etc.
 
 |Parameter name  |Description                                     |
 |----------------|------------------------------------------------|
 |`Address`       |`uint8_t` - Slave device address                |
-|`Registers`     |`uint16_t*` - Pointer to registers array        |
-|`RegisterCount` |`uint16_t` - Registers count                    |
 
-This funciton sets up all slave device structures etc.
+
+After that (or before), add for example following:
+```c
+MODBUSSlave.Registers = <pointer to uint16_t array>;
+MODBUSSlave.RegisterCount = <array length>;
+```
+
 
 Also, till this moment, you'll be able to access `MODBUSSlave` structure.
 It contains information about current device status, we will come back to that later.
@@ -33,8 +42,10 @@ Use `uint8_t` array to store request.
 
 Parsing frames is really easy, though, look at code below:
 ```c
-void MODBUSParseRequest( uint8_t *Frame, uint8_t FrameLength )
+uint8_t MODBUSParseRequest( uint8_t *Frame, uint8_t FrameLength )
 ```
 
 This is funciton call needed to fully parse request, results will be directly applied to `MODBUSSlave.Registers` array.
+
+Parsing frames triggers creating responses for master. Those are stored in `MODBUSSlave.Response`. When `MODBUSSlave.Finished == 1` and `MODBUSSlave.Response.Length > 0` response is ready and it can be sent back to master.
 

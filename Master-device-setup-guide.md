@@ -1,20 +1,22 @@
 # Master device setup guide
 
 ## Adding to project
-First of all, include `modlib.o` and `master.o` in your project.
+Easiest way to do it, is to [compile Modlib](Compiling-Modlib) and install it on your computer.
 
-Later, include `modlib/modlib.h` and `modlib/master.h` header files in your code, like this:
+Then, add following to your header file:
 ```c
-#include "modlib/modlib.h"
-#include "modlib/master.h"
-
+#include <modlib/modlib.h>
+#include <modlib/master.h>
 ```
+
+And let compiler know, to link Modlib, by adding this flag `-lmodlib`.
+
 
 ## Using basic master functions
 
 To initialize library use this in your init funciton:
 ```c
-void MODBUSMasterInit( )
+uint8_t MODBUSMasterInit( )
 ```
 
 This funciton sets up all master device structures etc.
@@ -23,7 +25,6 @@ Also, till this moment, you'll be able to access `MODBUSMaster` structure.
 It contains information about current device status, we will come back to that later.
 
 Now, you probably want to build frame and request slave for some data.
-~~*Unfortunatly, modlib can't build frames yet (I need couple of days more), so this part will be explained in future...*~~
 There are some functions capable of doing that, for example:
 ```c
 uint8_t MODBUSBuildRequest03( uint8_t Address, uint16_t FirstRegister, uint16_t RegisterCount )
@@ -53,20 +54,22 @@ If non-zero exit code is returned, response couldn't be fully parsed for some re
 
 ...
 
-When `MODBUSMaster.Finished == 1` and `MODBUSMaster.Error == 0` response is succesfully parsed.
+When `MODBUSMaster.Finished == 1` and `MODBUSParseResponse( ) == 0` response has been succesfully parsed.
 
 Received register values are stored in `MODBUSMaster.Data` array of length `MODBUSMaster.DataLength`.
 
 Each field contins those members:
 
-|Field name  |Description                                     |
-|------------|------------------------------------------------|
-|`Address`   |`uint8_t` - Address of slave data is coming from|
-|`DataType`  |`enum` - Data type (coil, data register, etc.)  |
-|`Register`  |`uint16_t` - Register, coil, etc. ID            |
-|`Value`     |`uint16_t` - Register, coil, etc. value         |
+|Field name  |Description                                               |
+|------------|----------------------------------------------------------|
+|`Address`   |`uint8_t` - Address of slave data is coming from          |
+|`DataType`  |`MODBUSDataType` - Data type (coil, data register, etc.)  |
+|`Register`  |`uint16_t` - Register, coil, etc. ID                      |
+|`Value`     |`uint16_t` - Register, coil, etc. value                   |
 
-Although, when `MODBUSMaster.Error != 0`, exception code was returned by slave, or error occured when master was processing the repsponse.
+Although, when `MODBUSParseResponse( )` did not return 0, exception code was returned by slave, or error occured when master was processing the repsponse.
+
+
 Returned exception can be found in `MODBUSMaster.Exception`, and it contains following members:
 
 |Field name  |Description                                     |

@@ -1,5 +1,5 @@
 # Functions list
-## Core
+## Base
 
 #####`MODBUSSwapEndian( ... )`
 ###### Declaration
@@ -30,25 +30,28 @@ Calculate CRC16 redundancy check of data of given length
 
 
 ## Master
-### Base
 
 #####`MODBUSMasterInit( ... )`
 ###### Declaration
-`void MODBUSMasterInit( )`
+`uint8_t MODBUSMasterInit( )`
 ###### Description
 Init master device
+###### Returned data
+`uint8_t` - errors
 
 <hr>
 
 #####`MODBUSParseException( ... )`
 ###### Declaration
-`void MODBUSParseException( union MODBUSParser *Parser )`
+`uint8_t MODBUSParseException( union MODBUSParser *Parser )`
 ###### Description
 Parse exception frame and put results in `MODBUSMaster.Exception` structure, see [data structures](Data-structures).
 ###### Parameters table
 |Parameter   |Description                                                |
 |------------|-----------------------------------------------------------|
 |`Data`      |`union MODBUSParser` - frame parser union with frame data  |
+###### Returned data
+`uint8_t` - errors
 
 <hr>
 
@@ -67,12 +70,7 @@ Function need data received from slave, as well as data sent to slave.
 |`RequestFrame`        |`uint8_t*` - Array containing request frame      |
 |`RequestFrameLength`  |`uint16_t` - REquest frame array length          |
 ###### Returned data
-`uint8_t` - parsing errors (if 0, frame had been parsed successfully)
-
-
-### Basic ( TODO )
+`uint8_t` - errors
 
 ## Slave ( TODO )
-### Base
-### Basic
 
