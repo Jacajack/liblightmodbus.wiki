@@ -1,6 +1,6 @@
-# Compiling Modlib
+# Building Modlib
 
-Compiling Modlib is fairly easy, take a look.
+Building Modlib is fairly easy, but you might want to install it as a `deb` package, anyways, take a look below.
 
 ## PC
 
