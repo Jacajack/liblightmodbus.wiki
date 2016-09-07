@@ -9,6 +9,6 @@ Currently `liblightmodbus` supports all basic Modbus protocol functions.
 Library is targeted to run on small devices, such as microcontrollers.
 
 # How to use it?
-Take a look at [this](Master-device-setup-guide) and [this](Slave-device-setup-guide).
+Take a look at `examples` folder. It's so easy, that this should be enough. If you need more explanation though, feel free to email me. It'd be nice to see that someone is interested
 
-Description for each function or data structure can be found in manpages installed on your system with `liblightmodbus-dev` package, or in markdown format (not necessarily displayed correctly) in `man` directory.
+If that's not enough, description of each function or data structure can be found in manpages installed on your system with `liblightmodbus-dev` package (or in `man` folder)
