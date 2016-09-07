@@ -1,6 +1,4 @@
-# Errors management in Modlib
-
-Almost every function in Modlib returns error code, when completes.
+Almost every function in `liblightmodbus` returns error code, when completes.
 Here is table how to interpret those values:
 
 |Value|Macro                            |Information                                                       |
