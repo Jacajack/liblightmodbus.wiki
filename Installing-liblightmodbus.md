@@ -1,4 +1,4 @@
-Installing Modlib is even easier than building it from source.
+This is how you do that:
 
 1. Start by adding PPA to your system - `sudo add-apt-repository ppa:mrjjot/liblightmodbus`
 2. Update software lists - `sudo apt-get update`
