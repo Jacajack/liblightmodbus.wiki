@@ -1,5 +1,3 @@
-# Building liblightmodbus
-
 Building `liblightmodbus` is fairly easy, but you might want to install it as a `deb` package, anyway, take a look below.
 
 ## PC
